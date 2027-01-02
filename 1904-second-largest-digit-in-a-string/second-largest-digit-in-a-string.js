@@ -3,21 +3,18 @@
  * @return {number}
  */
 var secondHighest = function(s) {
-    let largest = -1;
-    let secondLargest = -1;
-
-    for (let ch of s) {
-        if (ch >= '0' && ch <= '9') {
-            let num = ch - '0';
-
-            if (num > largest) {
-                secondLargest = largest;
-                largest = num;
-            } else if (num < largest && num > secondLargest) {
-                secondLargest = num;
+    let fir = -1, sec = -1;
+    for(const each of s){
+        if(each >= '0' && each <= "9"){
+            let num = Number(each);
+            if (num > fir){
+                sec = fir;
+                fir = num; 
+            }
+            else if(sec < num && num < fir){
+                sec = num;
             }
         }
     }
-
-    return secondLargest;
+    return sec;
 };
